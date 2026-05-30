@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RPG Battle — Batalha</title>
+  <link rel="stylesheet" href="../styles/base.css" />
+  <link rel="stylesheet" href="../styles/batalha.css" />
+</head>
+<body>
+
+  <h1 class="titulo-jogo">RPG Battle</h1>
+
+  <section id="arena">
+
+    <div class="personagem-card" id="heroi-card">
+      <div class="avatar" id="heroi-avatar"></div>
+      <h2 id="heroi-nome"></h2>
+      <div class="barra-hp-container">
+        <div class="barra-hp" id="heroi-barra"></div>
+      </div>
+      <p class="hp-texto" id="heroi-hp"></p>
+      <div class="stats" id="heroi-stats"></div>
+    </div>
+
+    <div id="vs">VS</div>
+
+    <div class="personagem-card" id="monstro-card">
+      <div class="avatar" id="monstro-avatar"></div>
+      <h2 id="monstro-nome"></h2>
+      <div class="barra-hp-container">
+        <div class="barra-hp" id="monstro-barra"></div>
+      </div>
+      <p class="hp-texto" id="monstro-hp"></p>
+      <div class="stats" id="monstro-stats"></div>
+    </div>
+
+  </section>
+
+  <div id="acoes">
+    <button id="btn-voltar">← Voltar</button>
+    <button id="btn-atacar">⚔️ Atacar!</button>
+    <button id="btn-reiniciar" hidden>🔄 Jogar Novamente</button>
+  </div>
+
+  <div id="mensagem-fim" hidden></div>
+
+  <div id="log-batalha">
+    <h3>📜 Log de Batalha</h3>
+    <div id="log-conteudo"></div>
+  </div>
+
+  <script src="../scripts/personagens.js"></script>
+  <script src="../scripts/batalha.js"></script>
+</body>
+</html>

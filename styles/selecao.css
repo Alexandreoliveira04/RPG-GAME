@@ -1,0 +1,122 @@
+
+.subtitulo {
+  color: var(--cor-texto-muted);
+  font-size: 1rem;
+  letter-spacing: 1px;
+  margin-top: -12px;
+}
+
+#grid-herois {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  width: 100%;
+  max-width: 720px;
+}
+
+@media (max-width: 600px) {
+  #grid-herois {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 380px) {
+  #grid-herois {
+    grid-template-columns: 1fr;
+  }
+}
+
+.heroi-card {
+  background: var(--cor-fundo-card);
+  border: 2px solid #2c3e6a;
+  border-radius: var(--raio);
+  padding: 20px 16px;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+  animation: entrar 0.35s ease both;
+}
+
+.heroi-card:hover {
+  border-color: var(--cor-ouro);
+  box-shadow: 0 0 18px var(--cor-ouro-glow);
+  transform: translateY(-4px);
+}
+
+.heroi-card:active {
+  transform: translateY(-1px);
+}
+
+.heroi-card:nth-child(1) { animation-delay: 0.05s; }
+.heroi-card:nth-child(2) { animation-delay: 0.10s; }
+.heroi-card:nth-child(3) { animation-delay: 0.15s; }
+.heroi-card:nth-child(4) { animation-delay: 0.20s; }
+.heroi-card:nth-child(5) { animation-delay: 0.25s; }
+
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.heroi-card .avatar {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.heroi-card h2 {
+  font-size: 1rem;
+  color: var(--cor-ouro);
+  letter-spacing: 1px;
+}
+
+.heroi-card .descricao {
+  font-size: 0.78rem;
+  color: var(--cor-texto-muted);
+  font-style: italic;
+}
+
+.heroi-card .stats-selecao {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.stat-linha {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: #ccc;
+}
+
+.stat-barra-container {
+  flex: 1;
+  background: #0f3460;
+  border-radius: 4px;
+  height: 6px;
+  margin-left: 8px;
+  overflow: hidden;
+}
+
+.stat-barra {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--cor-ouro);
+  transition: width 0.3s;
+}
+
+#btn-iniciar {
+  background: var(--cor-perigo);
+  color: #fff;
+  box-shadow: 0 4px 12px #e74c3c66;
+  min-width: 180px;
+}
+
+#btn-iniciar:hover {
+  background: var(--cor-perigo-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px #e74c3c88;
+}

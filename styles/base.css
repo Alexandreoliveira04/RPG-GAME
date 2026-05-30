@@ -1,0 +1,60 @@
+:root {
+  --cor-fundo:      #1a1a2e;
+  --cor-fundo-card: #16213e;
+  --cor-fundo-dark: #0f3460;
+  --cor-ouro:       #f0c040;
+  --cor-ouro-glow:  #f0c04088;
+  --cor-perigo:     #e74c3c;
+  --cor-perigo-dark:#c0392b;
+  --cor-hp-ok:      #2ecc71;
+  --cor-hp-baixo:   #e74c3c;
+  --cor-texto:      #e0e0e0;
+  --cor-texto-muted:#aaa;
+  --raio:           12px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: 'Segoe UI', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px;
+  gap: 24px;
+}
+
+.titulo-jogo {
+  font-size: 2.2rem;
+  color: var(--cor-ouro);
+  text-shadow: 0 0 12px var(--cor-ouro-glow);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+button {
+  padding: 12px 28px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: transform 0.1s, box-shadow 0.1s, background 0.15s;
+}
+
+button:disabled {
+  background: #555 !important;
+  color: #888 !important;
+  cursor: not-allowed;
+  box-shadow: none !important;
+  transform: none !important;
+}
