@@ -9,8 +9,10 @@ if (!dadosHeroi) {
 let heroi   = Object.assign({}, JSON.parse(dadosHeroi));
 let monstro = Object.assign({}, INIMIGOS[Math.floor(Math.random() * INIMIGOS.length)]);
 
-heroi.vida   = heroi.vidaMaxima;
-monstro.vida = monstro.vidaMaxima;
+if (heroi.vida === undefined) heroi.vida = heroi.vidaMaxima;
+if (monstro.vida === undefined) monstro.vida = monstro.vidaMaxima;
+heroi.vidaMaxima   = heroi.vida;
+monstro.vidaMaxima = monstro.vida;
 
 const elHeroiAvatar  = document.getElementById("heroi-avatar");
 const elHeroiNome    = document.getElementById("heroi-nome");
@@ -34,6 +36,8 @@ const elLogConteudo  = document.getElementById("log-conteudo");
 
 
 function inicializarCards() {
+  document.querySelector(".titulo-jogo").textContent = GAME_TITLE;
+
   elHeroiAvatar.textContent  = heroi.emoji  || "🧝";
   elHeroiNome.textContent    = heroi.nome;
   elHeroiStats.innerHTML     = `<span>⚔️ ATK: ${heroi.ataque}</span><span>🛡️ DEF: ${heroi.defesa}</span>`;
@@ -44,17 +48,20 @@ function inicializarCards() {
 }
 
 function calcularDano(ataque, defesa) {
+  // Garante que todo ataque cause pelo menos 1 ponto de dano.
   const dano = ataque - defesa;
   return dano > DANO_MINIMO ? dano : DANO_MINIMO;
 }
 
 function atacar() {
+  // Turno do heroi: calcula o dano e diminui a vida atual do monstro.
   const danoHeroi = calcularDano(heroi.ataque, monstro.defesa);
   monstro.vida -= danoHeroi;
   if (monstro.vida < 0) monstro.vida = 0;
 
   adicionarLog(`⚔️ ${heroi.nome} atacou ${monstro.nome} e causou ${danoHeroi} de dano!`);
 
+  // Turno do monstro: ele revida antes de verificar o fim da batalha.
   const danoMonstro = calcularDano(monstro.ataque, heroi.defesa);
   heroi.vida -= danoMonstro;
   if (heroi.vida < 0) heroi.vida = 0;
@@ -66,6 +73,7 @@ function atacar() {
 }
 
 function atualizarTela() {
+  // Atualiza textos e barras de HP de acordo com os valores atuais.
   const pctHeroi = (heroi.vida / heroi.vidaMaxima) * 100;
   elHeroiHP.textContent = `HP: ${heroi.vida} / ${heroi.vidaMaxima}`;
   elHeroiBarra.style.width = `${pctHeroi}%`;
